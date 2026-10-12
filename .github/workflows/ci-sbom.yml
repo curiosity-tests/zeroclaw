@@ -8,10 +8,9 @@
 name: SBOM
 
 on:
+  workflow_dispatch:
   push:
     branches: [master]
-  schedule:
-    - cron: '17 6 * * *'   # daily at 06:17 UTC
 
 permissions:
   contents: read

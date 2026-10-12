@@ -11,8 +11,6 @@ name: Desktop App Check
 
 on:
   workflow_dispatch:
-  schedule:
-  - cron: "23 10 * * 1"
   pull_request:
     paths:
     - "apps/tauri/**"

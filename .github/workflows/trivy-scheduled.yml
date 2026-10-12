@@ -12,8 +12,6 @@ name: Trivy Scheduled Image Scan
 # Update this matrix when docker-tags.toml adds a new major variant.
 
 on:
-  schedule:
-    - cron: '15 8 * * 6'   # Saturdays at 08:15 UTC
   workflow_dispatch:
 
 concurrency:

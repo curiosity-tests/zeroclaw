@@ -23,8 +23,6 @@ name: CodeQL
 on:
   push:
     branches: [master]
-  schedule:
-    - cron: '37 5 * * *'   # daily at 05:37 UTC — random offset to spread load
   workflow_dispatch:
 
 # A scan of a superseded commit has no value: a newer push cancels any

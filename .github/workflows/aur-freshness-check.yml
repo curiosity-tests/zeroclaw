@@ -10,8 +10,6 @@ name: AUR Freshness Check
 # this check is the backstop that turns a silent miss into a visible one.
 
 on:
-  schedule:
-    - cron: "41 7 * * 1"
   workflow_dispatch:
   workflow_call:
 
