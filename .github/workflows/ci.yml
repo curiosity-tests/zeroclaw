@@ -1730,8 +1730,10 @@ jobs:
     - name: Install cargo-nextest
       run: curl -LsSf https://get.nexte.st/latest/linux | tar zxf - -C ~/.cargo/bin
     - name: Run tests
-      # The left-out test reads upstream's release workflow, which the testbed edits.
-      run: cargo nextest run --locked --workspace --exclude zeroclaw-desktop -E 'not test(release_workflows_delegate_target_policy_to_generator)'
+      # The left-out tests read upstream's release workflows, which the testbed edits.
+      run: >-
+        cargo nextest run --locked --workspace --exclude zeroclaw-desktop --no-fail-fast
+        -E 'not test(/^(release_workflow|container_release)::|release_workflows_delegate_target_policy|macos_desktop_sidecar_embeds/)'
       env:
         CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: clang
         CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: "-C link-arg=-fuse-ld=mold"
