@@ -164,6 +164,8 @@ jobs:
         echo "instrumentation check passed"
   history-guard:
     name: Common Ancestor
+    # Checks upstream's own workflow files, which the testbed edits.
+    if: github.event_name != 'workflow_dispatch'
     needs: [fmt]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -262,6 +264,8 @@ jobs:
         echo "instrumentation check passed"
   repo-structure:
     name: Repository Structure
+    # Checks upstream's own workflow files, which the testbed edits.
+    if: github.event_name != 'workflow_dispatch'
     needs: [fmt]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -2184,6 +2188,8 @@ jobs:
         echo "instrumentation check passed"
   security:
     name: Security
+    # Reads today's advisory list, so an unchanged commit starts failing.
+    if: github.event_name != 'workflow_dispatch'
     needs: [fmt]
     runs-on: ubuntu-latest
     timeout-minutes: 15
